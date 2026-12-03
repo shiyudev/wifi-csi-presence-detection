@@ -250,7 +250,7 @@ tb(s, 0.72, 3.7, 11.5, 0.45, [[P("基于信道状态信息的室内人体感知 
 tb(s, 0.72, 4.5, 11.5, 0.4,
    [[P(f"ESP32-C6 · ESPectre 3.0.0 · 64 子载波 · 100 pps · {PKTS:,} 包", 13.5, GOLD, False, MONO)]])
 tb(s, 0.72, 5.02, 11.5, 0.35,
-   [[P("数据采集于教室 6B514（2026.10）· 二分类已完成 · 多分类进行中", 11.5, "B8CFE8")]])
+   [[P("数据采集于教室 6B514（2026.10–12）· 二分类 + 三动作分类已完成", 11.5, "B8CFE8")]])
 tb(s, 0.72, 5.56, 11.5, 0.4,
    [[P("倪世豫 · 颜子程 · 王悦为 · 何储安 · 刘羽萱", 13.5, WHITE, True)]])
 
@@ -258,18 +258,18 @@ tb(s, 0.72, 5.56, 11.5, 0.4,
 # S2 进度总览
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 2, "STATUS", "做到哪了：二分类完成，多分类进行中",
-       "按真实进度汇报 —— 最后的多分类步骤还在采数据")
+header(s, 2, "STATUS", "做到哪了：模型全部完成，剩独立盲测",
+       "二分类 + 三动作分类 + v10 实验台 —— 按真实进度汇报")
 cards = [
-    ("已完成", GREEN, GREEN_T, "真机链路 + 二分类", "78%",
+    ("已完成", GREEN, GREEN_T, "二分类 + 三动作分类", "92.4%",
      ["有人/无人：78%（基线 51%）", "动 / 静：84.3% · 误报 5%",
-      "采集链路 100 pps · 0 丢包", "Web 控制台 + 训练工具链"]),
-    ("进行中", GOLD, GOLD_T, "多分类：挥手 / 击掌 / 打字", "3 动作",
-     ["先判「有人」，再判「在做什么」", "三类动作数据采集中",
-      "分类模型尚未训练", "本演示只覆盖已完成部分"]),
-    ("待完成", GRAY, GRAY_T, "补采数据 · 训练 · 评测", "TBD",
-     ["多分类训练集补采", "误报与阈值调优",
-      "完整评测报告", "结论以最终报告为准"]),
+      "动作分类 group-CV 92.4%", "v10 实验台：在场计时 / 历史 / CSV"]),
+    ("收尾中", GOLD, GOLD_T, "独立盲测验证", "29 段",
+     ["12-02 补采四类 29 段（含空屋基线）", "作动作模型的盲测数据",
+      "盲测后出完整评测报告", "演示只展示已验证结果"]),
+    ("已交付", GRAY, GRAY_T, "真机链路 + 全流程工具链", "100pps",
+     ["采集 100 pps · 0 丢包", "Web 控制台 + 浏览器推理",
+      "29 段动作 + 20 段占据录制", "GitHub 仓库完整归档"]),
 ]
 x = M
 for tag, color, tint, t, hero, items in cards:
@@ -283,7 +283,7 @@ for tag, color, tint, t, hero, items in cards:
            [[P("· ", 12, color, False, MONO), P(it, 11.5, INK)]])
     x += 3.9 + 0.26
 footer(s)
-footer_note(s, "演示范围：已完成部分的真机实录（预录视频） + 多分类的工作方向", y=6.45)
+footer_note(s, "演示范围：两大分类模型 + v10 实验台，全程真机数据（预录视频）", y=6.45)
 
 # ════════════════════════════════════════════════════════
 # S3 为什么 CSI
@@ -319,7 +319,7 @@ steps = [
     ("ESP32-C6", "抓取 CSI", "ESPectre 固件 · ht20"),
     ("CSI 流", "100 pps", "HTTP 流 · 局域网"),
     ("滑动窗口", "特征", "偏差 RMS · 相关性 · 频域峰"),
-    ("MLP 模型", "每窗口一判", "joblib · 672 窗口训练"),
+    ("RF 模型", "每窗口一判", "浏览器推理 · v9 + 动作"),
     ("输出", "motion / idle", "控制台实时显示"),
 ]
 bw, gap = 2.28, 0.17
@@ -481,7 +481,7 @@ tb(s, vx, vy + vh / 2 + 0.72, vw, 0.35,
 tb(s, vx, vy + vh / 2 + 1.12, vw, 0.3,
    [[P("视频完成后用 PowerPoint「插入 → 视频 → 此设备」替换本占位说明", 9.5, MUTED)]],
    align=PP_ALIGN.CENTER)
-watch = ["① 实时 CSI 波形随人进出起伏", "② motion / idle 判定跟着切换", "③ 全程 100 pps 真机数据，无回放造假"]
+watch = ["① 实时 CSI 波形随动作起伏", "② 有人/无人 + 鼓掌/挥手/打字 判定切换", "③ 全程 100 pps 真机数据"]
 x = M
 for w_ in watch:
     tb(s, x, 6.42, 3.9, 0.35, [[P(w_, 11.5, BLUE)]], align=PP_ALIGN.CENTER)
@@ -518,44 +518,62 @@ tb(s, M, y + 0.2, W - 2 * M, 0.35,
 footer(s)
 
 # ════════════════════════════════════════════════════════
-# S10 多分类 (进行中)
+# S10 动作分类 (已完成)
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 10, "IN PROGRESS", "最后一步：有人之后，判断在做什么",
-       "二分类只是起点 —— 项目当前正在做三动作分类")
-chip(s, M, 1.82, "进行中", GOLD, 10.5, w=1.0, fill=GOLD_T, bold=True)
-rect(s, M, 2.28, 1.9, 1.05, BLUE, None, 0.08)
-tb(s, M, 2.56, 1.9, 0.4, [[P("有人", 15, WHITE, True)]], align=PP_ALIGN.CENTER)
-a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(M + 2.05), Inches(2.62), Inches(0.28), Inches(0.32))
-a.fill.solid(); a.fill.fore_color.rgb = C(GOLD); a.line.fill.background()
-a.shadow.inherit = False
-acts = [("挥手", "短促、大幅度的周期性起伏", "待验证"),
-        ("击掌", "单次尖锐的幅度尖峰", "待验证"),
-        ("打字", "高频、低幅的持续抖动", "待验证")]
-ax = M + 2.55
-for t, d, st in acts:
-    rect(s, ax, 2.28, 2.75, 1.05, WHITE, BLUE, 0.08, lw=1.2)
-    tb(s, ax + 0.15, 2.4, 2.4, 0.4, [[P(t, 14.5, INK, True)]])
-    tb(s, ax + 0.15, 2.82, 2.5, 0.45, [[P(d, 9.5, MUTED), P(" · 待验证", 9.5, GOLD)]])
-    ax += 2.75 + 0.22
-tb(s, M, 3.72, W - 2 * M, 0.35,
-   [[P("上排为特征假设，待采集数据验证 —— 目前还没有多分类模型，也没有多分类指标", 11, "7A5B00")]])
-# 挑战
-rect(s, M, 4.3, 5.9, 1.85, WHITE, LINEC, 0.05)
-rect(s, M, 4.3, 5.9, 0.07, RED, None, 0.0)
-tb(s, M + 0.25, 4.5, 5.4, 0.35, [[P("三个难点", 14, INK, True)]])
-for i, d in enumerate(["动作窗口短（<2s），可用于训练的样本少",
-                       "挥手与击掌的幅度特征接近，类间边界难划",
-                       "需要同一条链路下三类动作的均衡样本"]):
-    tb(s, M + 0.25, 4.92 + i * 0.4, 5.5, 0.38, [[P("· ", 12, RED), P(d, 11.5, INK)]])
-# 计划
-rect(s, 6.9, 4.3, 5.9, 1.85, WHITE, LINEC, 0.05)
-rect(s, 6.9, 4.3, 5.9, 0.07, BLUE, None, 0.0)
-tb(s, 7.15, 4.5, 5.4, 0.35, [[P("接下来的计划", 14, INK, True)]])
-for i, d in enumerate(["补采三类动作数据（同房间、同链路）",
-                       "级联结构：先判有人，再判动作",
-                       "完整评测：混淆矩阵 + 逐段明细"]):
-    tb(s, 7.15, 4.92 + i * 0.4, 5.5, 0.38, [[P(f"{i + 1}. ", 11.5, BLUE, False, MONO), P(d, 11.5, INK)]])
+header(s, 10, "ACTION", "最后一块拼图：有人之后，判断在做什么",
+       "三动作分类已完成 —— 鼓掌 / 挥手 / 打字，group-CV 92.4%（非独立盲测）")
+# 级联流程
+flow = [("有人", BLUE, WHITE, 1.35), ("鼓掌", GREEN, INK, 2.28),
+        ("挥手", GREEN, INK, 2.28), ("打字", GREEN, INK, 2.28),
+        ("动作未知", GRAY, MUTED, 2.28)]
+fx = M
+for i, (t, c, tc, fw) in enumerate(flow):
+    if i == 0:
+        rect(s, fx, 1.85, fw, 0.95, BLUE, None, 0.08)
+        tb(s, fx, 2.12, fw, 0.4, [[P(t, 14, tc, True)]], align=PP_ALIGN.CENTER)
+    else:
+        rect(s, fx, 1.85, fw, 0.95, WHITE, c, 0.08, lw=1.2)
+        tb(s, fx, 2.12, fw, 0.4, [[P(t, 13.5, tc, True)]], align=PP_ALIGN.CENTER)
+    fx += fw
+    if i < 4:
+        a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(fx + 0.04), Inches(2.17), Inches(0.2), Inches(0.3))
+        a.fill.solid(); a.fill.fore_color.rgb = C(GOLD); a.line.fill.background()
+        a.shadow.inherit = False
+        fx += 0.28
+tb(s, M, 3.02, W - 2 * M, 0.35,
+   [[P("级联结构：先判「有人」，再分动作 —— 低置信度窗口显示「动作未知」，不伪造第四类", 11, MUTED)]])
+# 左: 指标卡
+rect(s, M, 3.42, 5.9, 3.15, TINT, LINEC, 0.05)
+rect(s, M, 3.42, 5.9, 0.07, BLUE, None, 0.0)
+chip(s, M + 0.25, 3.66, "csi-action-rf-v1 · 三动作分类", BLUE, 10.5, w=2.9, fill=WHITE)
+tb(s, M + 0.25, 4.14, 2.8, 0.75, [[P("92.4%", 40, BLUE, True, MONO)]])
+tb(s, M + 0.25, 4.94, 5.4, 0.3, [[P("group-CV 分组交叉验证（非独立盲测）", 11, MUTED)]])
+tb(s, M + 0.25, 5.34, 5.4, 0.3, [[P("29 段录制：鼓掌 10 / 挥手 10 / 打字 9", 11, INK, False, MONO)]])
+tb(s, M + 0.25, 5.72, 5.4, 0.3, [[P("343 窗口 · 256 维特征 · 300 棵树 · 2 s 窗", 10.5, MUTED, False, MONO)]])
+tb(s, M + 0.25, 6.1, 5.4, 0.3, [[P("随机森林 · 浏览器内推理（与 v10 实验台同款）", 10.5, MUTED)]])
+# 右: 混淆矩阵
+mx, my, cell, gap = 7.15, 3.6, 0.85, 0.12
+cm = [[("111", GREEN), ("6", GOLD), ("2", GOLD)],
+      [("3", GOLD), ("99", GREEN), ("10", GOLD)],
+      [("3", GOLD), ("2", GOLD), ("107", GREEN)]]
+for r, row in enumerate(cm):
+    for c_, (n, col) in enumerate(row):
+        rect(s, mx + c_ * (cell + gap), my + r * (cell + gap), cell, cell, WHITE, col, 0.1, lw=1.4)
+        tb(s, mx + c_ * (cell + gap), my + r * (cell + gap) + 0.14, cell, 0.42,
+           [[P(n, 17, col, True, MONO)]], align=PP_ALIGN.CENTER)
+tb(s, mx, my - 0.32, cell * 3 + gap * 2, 0.28,
+   [[P("列 = 预测（鼓掌 / 挥手 / 打字）", 9.5, MUTED)]], align=PP_ALIGN.CENTER)
+tb(s, mx + cell * 3 + gap * 2 + 0.18, my + 0.05, 2.5, 1.4,
+   [[P("行 = 实际 · 各类准确率", 9.5, MUTED)],
+    [P("鼓掌 93.3%", 11, GREEN, False, MONO)],
+    [P("挥手 88.4%", 11, GOLD, False, MONO)],
+    [P("打字 95.5%", 11, GREEN, False, MONO)]])
+# 底部如实口径
+rect(s, M, 6.62, W - 2 * M, 0.42, GOLD_T, GOLD, 0.08, lw=1.0)
+tb(s, M, 6.7, W - 2 * M, 0.3,
+   [[P("如实口径：92.4% 为 group-CV，非独立盲测 —— 12-02 已补采四类 29 段（含空屋基线）作盲测数据", 10.5, "7A5B00")]],
+   align=PP_ALIGN.CENTER)
 footer(s)
 
 # ════════════════════════════════════════════════════════

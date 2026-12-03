@@ -4,6 +4,8 @@
 其中 29 段用于训练浏览器端动作分类模型 `csi-action-rf-v1`
 （随机森林，5 折 group-CV 准确率 92.4%，见 [csi-occupancy-dashboard/](../csi-occupancy-dashboard/)）。
 
+**采集**：倪世豫、颜子程。
+
 每段一对文件：
 
 - **`.jsonl`** —— 原始 CSI 记录（V8 schema：metadata / csi / summary 三种行，
