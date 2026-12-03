@@ -1,0 +1,9 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 临时与备份文件
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db

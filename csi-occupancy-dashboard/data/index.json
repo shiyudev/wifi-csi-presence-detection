@@ -1,0 +1,92 @@
+{
+ "schema": 3,
+ "model": "csi-rf-v9",
+ "note": "原始 I/Q 帧的 gzip 副本；回放时由浏览器现算振幅、占用分数与动作概率。",
+ "samples": [
+  {
+   "file": "玩电脑3.jsonl.gz",
+   "source": "玩电脑3.jsonl",
+   "short": "坐电脑前",
+   "label": 1,
+   "note": "区域内有人坐着用电脑",
+   "frames": 3775,
+   "durationSec": 37.76,
+   "rawBytes": 11432910,
+   "gzBytes": 2357298,
+   "action": null
+  },
+  {
+   "file": "走动2.jsonl.gz",
+   "source": "走动2.jsonl",
+   "short": "屋内走动",
+   "label": 1,
+   "note": "区域内有人员来回走动",
+   "frames": 2376,
+   "durationSec": 23.79,
+   "rawBytes": 7250273,
+   "gzBytes": 1804605,
+   "action": null
+  },
+  {
+   "file": "门外走动2.jsonl.gz",
+   "source": "门外走动2.jsonl",
+   "short": "门外走动",
+   "label": null,
+   "note": "门外走廊经过 · 应判无人",
+   "frames": 4663,
+   "durationSec": 46.62,
+   "rawBytes": 14075132,
+   "gzBytes": 3294079,
+   "action": null
+  },
+  {
+   "file": "无人3.jsonl.gz",
+   "source": "无人3.jsonl",
+   "short": "出门→空场→进门",
+   "label": null,
+   "note": "出门 → 空场 → 进门（蓝线分段）",
+   "frames": 6187,
+   "durationSec": 61.88,
+   "rawBytes": 17950560,
+   "gzBytes": 3504657,
+   "action": null
+  },
+  {
+   "file": "鼓掌6.jsonl.gz",
+   "source": "鼓掌6.jsonl",
+   "short": "鼓掌",
+   "label": 1,
+   "action": "clap",
+   "note": "区域内有人员鼓掌（动作演示样本）",
+   "frames": 2846,
+   "durationSec": 28.4,
+   "rawBytes": 8443373,
+   "gzBytes": 1992350
+  },
+  {
+   "file": "挥手横（1）.jsonl.gz",
+   "source": "挥手横（1）.jsonl",
+   "short": "横向挥手",
+   "label": 1,
+   "action": "wave",
+   "note": "区域内有人员横向挥手（动作演示样本）",
+   "frames": 2887,
+   "durationSec": 28.9,
+   "rawBytes": 8788615,
+   "gzBytes": 2265177
+  },
+  {
+   "file": "打字9.jsonl.gz",
+   "source": "打字9.jsonl",
+   "short": "打字",
+   "label": 1,
+   "action": "type",
+   "note": "区域内有人员打字（动作演示样本）",
+   "frames": 2815,
+   "durationSec": 28.2,
+   "rawBytes": 8605264,
+   "gzBytes": 1938301
+  }
+ ],
+ "actionModel": "csi-action-rf-v1"
+}

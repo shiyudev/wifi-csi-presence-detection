@@ -38,6 +38,8 @@ MONO = "Consolas"
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.abspath(os.path.join(ROOT, "..", ".."))
+if not os.path.isdir(os.path.join(PROJ, "csi_analysis")):
+    PROJ = os.path.abspath(os.path.join(ROOT, ".."))
 FIGS = os.path.join(PROJ, "csi_analysis", "figs")
 DATA = os.path.join(PROJ, "采集数据")
 TMP  = os.path.join(ROOT, "_tmp")
@@ -249,6 +251,8 @@ tb(s, 0.72, 4.5, 11.5, 0.4,
    [[P(f"ESP32-C6 · ESPectre 3.0.0 · 64 子载波 · 100 pps · {PKTS:,} 包", 13.5, GOLD, False, MONO)]])
 tb(s, 0.72, 5.02, 11.5, 0.35,
    [[P("数据采集于教室 6B514（2026.10）· 二分类已完成 · 多分类进行中", 11.5, "B8CFE8")]])
+tb(s, 0.72, 5.56, 11.5, 0.4,
+   [[P("倪世豫 · 颜子程 · 王悦为 · 何储安 · 刘羽萱", 13.5, WHITE, True)]])
 
 # ════════════════════════════════════════════════════════
 # S2 进度总览
@@ -472,10 +476,10 @@ tri.rotation = 90
 tri.fill.solid(); tri.fill.fore_color.rgb = C(WHITE); tri.line.fill.background()
 tri.shadow.inherit = False
 tb(s, vx, vy + vh / 2 + 0.72, vw, 0.35,
-   [[P("demo.mp4 —— 录好的演示视频插在这里", 13, BLUE, False, MONO)]],
+   [[P("预录演示视频（真机实录 · 正式演示前完成录制）", 13, BLUE, False, MONO)]],
    align=PP_ALIGN.CENTER)
 tb(s, vx, vy + vh / 2 + 1.12, vw, 0.3,
-   [[P("PowerPoint：插入 → 视频 → 此设备 → 选中后删除本占位说明", 9.5, MUTED)]],
+   [[P("视频完成后用 PowerPoint「插入 → 视频 → 此设备」替换本占位说明", 9.5, MUTED)]],
    align=PP_ALIGN.CENTER)
 watch = ["① 实时 CSI 波形随人进出起伏", "② motion / idle 判定跟着切换", "③ 全程 100 pps 真机数据，无回放造假"]
 x = M
@@ -574,7 +578,7 @@ for i, (t, d1, d2) in enumerate(apps):
     tb(s, cx + 0.95, cy + 0.66, 4.8, 0.4, [[P(d1, 11.5, INK)]])
     tb(s, cx + 0.95, cy + 1.06, 4.8, 0.35, [[P(d2, 10, MUTED)]])
 tb(s, M, 6.1, W - 2 * M, 0.35,
-   [[P("repo: <待填 GitHub 地址>", 11, GRAY, False, MONO)]], align=PP_ALIGN.CENTER)
+   [[P("repo: https://github.com/shiyudev/wifi-csi-presence-detection", 11, GRAY, False, MONO)]], align=PP_ALIGN.CENTER)
 tb(s, M, 6.45, W - 2 * M, 0.35, [[P("谢谢 · 欢迎提问", 12, MUTED)]], align=PP_ALIGN.CENTER)
 footer(s)
 
