@@ -49,10 +49,11 @@ W, H = 13.333, 7.5
 M = 0.55
 
 try:
-    with open(os.path.join(PROJ, "csi_analysis", "summary.json"), encoding="utf-8") as f:
-        PKTS = sum(s["packets"] for s in json.load(f))
+    import glob as _glob
+    PKTS = sum(sum(1 for _ in open(f, encoding="utf-8"))
+               for f in _glob.glob(os.path.join(PROJ, "采集数据*", "**", "*.jsonl"), recursive=True))
 except Exception:
-    PKTS = 36117
+    PKTS = 371049
 
 prs = Presentation()
 prs.slide_width  = Inches(W)
@@ -172,7 +173,7 @@ def header(slide, idx, tag, title, sub=None):
     """标准页眉: 金方块 + 北洋蓝标题 + 页码"""
     rect(slide, M, 0.47, 0.14, 0.14, GOLD, None, 0.0)
     tb(slide, M + 0.3, 0.36, 10.5, 0.55, [[P(title, 25, BLUE, True)]])
-    tb(slide, W - M - 1.6, 0.47, 1.6, 0.3, [[P(f"{idx:02d} / 11  {tag}", 10, GRAY, False, MONO)]],
+    tb(slide, W - M - 1.6, 0.47, 1.6, 0.3, [[P(f"{idx:02d} / 15  {tag}", 10, GRAY, False, MONO)]],
        align=PP_ALIGN.RIGHT)
     if sub:
         tb(slide, M + 0.3, 0.95, W - 2 * M, 0.35, [[P(sub, 12.5, MUTED)]])
@@ -245,37 +246,37 @@ wave(s, 4.6, 6.35, 8.7, 0.8, BLUE_L, n=4, lw=1.6)
 wave(s, 0.4, 6.75, 6.2, 0.6, "3D7BC0", n=5, lw=1.3)
 # 标题区
 rect(s, 0.72, 2.3, 1.1, 0.055, GOLD, None, 0.0)
-tb(s, 0.7, 2.6, 12, 1.0, [[P("用 Wi-Fi 看见人", 52, WHITE, True)]])
-tb(s, 0.72, 3.7, 11.5, 0.45, [[P("基于信道状态信息的室内人体感知 · 软件工程项目演示", 17, "D6E4F5")]])
+tb(s, 0.7, 2.6, 12, 1.0, [[P("WiFi CSI 存在检测", 52, WHITE, True)]])
+tb(s, 0.72, 3.7, 11.5, 0.45, [[P("用 Wi-Fi 看见人 · 软件工程项目演示", 17, "D6E4F5")]])
 tb(s, 0.72, 4.5, 11.5, 0.4,
    [[P(f"ESP32-C6 · ESPectre 3.0.0 · 64 子载波 · 100 pps · {PKTS:,} 包", 13.5, GOLD, False, MONO)]])
 tb(s, 0.72, 5.02, 11.5, 0.35,
-   [[P("数据采集于教室 6B514（2026.10–12）· 二分类 + 三动作分类已完成", 11.5, "B8CFE8")]])
+   [[P("有人/无人 · 鼓掌/挥手 · 在场计时 —— 数据采集于教室 6B514（2026.10–12）", 11.5, "B8CFE8")]])
 tb(s, 0.72, 5.56, 11.5, 0.4,
    [[P("倪世豫 · 颜子程 · 王悦为 · 何储安 · 刘羽萱", 13.5, WHITE, True)]])
 
 # ════════════════════════════════════════════════════════
-# S2 进度总览
+# S2 成果一览
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 2, "STATUS", "做到哪了：模型全部完成，剩独立盲测",
-       "二分类 + 三动作分类 + v10 实验台 —— 按真实进度汇报")
+header(s, 2, "CAPABILITY", "这套系统能做什么",
+       "一块几十块钱的小板子 + 教室已有的路由器 = 无摄像头的人体感知")
 cards = [
-    ("已完成", GREEN, GREEN_T, "二分类 + 三动作分类", "92.4%",
-     ["有人/无人：78%（基线 51%）", "动 / 静：84.3% · 误报 5%",
-      "动作分类 group-CV 92.4%", "v10 实验台：在场计时 / 历史 / CSV"]),
-    ("收尾中", GOLD, GOLD_T, "独立盲测验证", "29 段",
-     ["12-02 补采四类 29 段（含空屋基线）", "作动作模型的盲测数据",
-      "盲测后出完整评测报告", "演示只展示已验证结果"]),
-    ("已交付", GRAY, GRAY_T, "真机链路 + 全流程工具链", "100pps",
-     ["采集 100 pps · 0 丢包", "Web 控制台 + 浏览器推理",
-      "29 段动作 + 20 段占据录制", "GitHub 仓库完整归档"]),
+    ("有人在吗", GREEN, GREEN_T, "有人 / 无人 · 动 / 静", "78%",
+     ["有人/无人 78%（基线 51%）", "动/静 84.3% · 误报 5%",
+      "不拍画面 · 零穿戴", "夜间 / 遮挡一样工作"]),
+    ("在做什么", GOLD, GOLD_T, "鼓掌 / 挥手", "90.4%",
+     ["目标手势检测 90.4%", "级联：先有人，再检手势",
+      "打字 → 无目标手势", "实时看板 · 每 2 秒一判"]),
+    ("待了多久", BLUE, TINT, "在场计时 · 历史记录", "24/7",
+     ["进门计时，出门归档", "历史记录 + 事件日志",
+      "一键导出 CSV", "v10 实验台全流程"]),
 ]
 x = M
 for tag, color, tint, t, hero, items in cards:
     rect(s, x, 1.95, 3.9, 4.25, tint, LINEC, 0.05)
     rect(s, x, 1.95, 0.09, 4.25, color, None, 0.0)   # 左色条
-    chip(s, x + 0.24, 2.2, tag, color, 10.5, w=1.05, fill=WHITE)
+    chip(s, x + 0.24, 2.2, tag, color, 10.5, w=1.15, fill=WHITE)
     tb(s, x + 0.24, 2.72, 3.5, 0.4, [[P(t, 15.5, INK, True)]])
     tb(s, x + 0.24, 3.28, 3.5, 0.7, [[P(hero, 30, color, True, MONO)]])
     for i, it in enumerate(items):
@@ -283,14 +284,14 @@ for tag, color, tint, t, hero, items in cards:
            [[P("· ", 12, color, False, MONO), P(it, 11.5, INK)]])
     x += 3.9 + 0.26
 footer(s)
-footer_note(s, "演示范围：两大分类模型 + v10 实验台，全程真机数据（预录视频）", y=6.45)
+footer_note(s, "三个能力 · 全程真机数据 · 预录演示 —— 后面逐页展开", y=6.45)
 
 # ════════════════════════════════════════════════════════
 # S3 为什么 CSI
 # ════════════════════════════════════════════════════════
 s = new_slide()
 header(s, 3, "WHY", "不装摄像头：用房间里已有的 Wi-Fi",
-       "人一动，反射路径就变，64 个子载波的振幅相位跟着变")
+       "CSI 是 Wi-Fi 信号在房间里留下的「指纹」——人一动，指纹就跟着变")
 reasons = [
     ("1", "不拍画面", "只有数值，没有图像 —— 卧室、浴室、老人房间都能放"),
     ("2", "不挑光线", "夜里、遮挡、烟雾都不影响无线电链路"),
@@ -306,7 +307,7 @@ for n, t, d in reasons:
 tb(s, M + 0.85, y + 0.02, 4.2, 0.35, [[P("成本：一块 ESP32-C6 板 + 普通 2.4G 路由器", 11, BLUE, False, MONO)]])
 img_card(s, 4.95, 1.85, 7.85, os.path.join(FIGS, "fig3_subcarrier.png"))
 tb(s, 4.95, 5.95, 7.85, 0.3,
-   [[P("真实数据 · 同一条链路：走动时子载波曲线剧烈起伏，空场时近乎平直", 10.5, MUTED)]])
+   [[P("真实数据 · 同一条链路：有人走动时曲线剧烈起伏，空场时近乎平直", 10.5, MUTED)]])
 footer(s)
 
 # ════════════════════════════════════════════════════════
@@ -316,11 +317,11 @@ s = new_slide()
 header(s, 4, "SYSTEM", "一条链路的四个环节",
        "从原始 CSI 到判定输出，全程真机数据")
 steps = [
-    ("ESP32-C6", "抓取 CSI", "ESPectre 固件 · ht20"),
-    ("CSI 流", "100 pps", "HTTP 流 · 局域网"),
-    ("滑动窗口", "特征", "偏差 RMS · 相关性 · 频域峰"),
-    ("RF 模型", "每窗口一判", "浏览器推理 · v9 + 动作"),
-    ("输出", "motion / idle", "控制台实时显示"),
+    ("小板子 ESP32-C6", "读 Wi-Fi 信号", "ESPectre 固件 · ht20"),
+    ("CSI 流", "每秒 100 次", "局域网传输"),
+    ("每 2 秒一个窗口", "算变化特征", "信号变了多少 · 怎么变"),
+    ("RF 模型", "每个窗口一判", "本机推理 · V10 + 手势 V11"),
+    ("输出", "有人/无人 + 动作", "实验台实时显示"),
 ]
 bw, gap = 2.28, 0.17
 x = M
@@ -356,10 +357,10 @@ footer(s)
 # S5 数据采集
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 5, "DATA", "7 类场景 × 15 段，100 pps 零丢包",
-       "第一次正式采集（2026-10-21 · 教室 6B514）")
-stats = [(f"{15}", "采集段数"), (f"{PKTS:,}", "CSI 包"), ("100", "pps 速率"),
-         ("0", "丢包"), ("24~28", "秒 / 段")]
+header(s, 5, "DATA", "六轮采集 · 106 段真机录制",
+       "2026.10–12 · 主场地教室 6B514 · 100 pps 链路零丢包")
+stats = [("6", "采集轮次"), ("106", "录制段数"), (f"{PKTS / 10000:.1f}万", "CSI 包"),
+         ("0", "丢包"), ("~25", "秒 / 段")]
 tw = 2.26
 x = M
 for n, l in stats:
@@ -382,10 +383,34 @@ tb(s, M, 6.28, W - 2 * M, 0.3,
 footer(s)
 
 # ════════════════════════════════════════════════════════
-# S6 信号长什么样
+# S6 现场：房间与设备
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 6, "SIGNAL", "为什么能分类：动与静的差别肉眼可见",
+header(s, 6, "SITE", "现场：教室 6B514 与我们的设备",
+       "所有数据都来自这间教室 —— 固定房间、固定摆位，数据才可比")
+RP = os.path.join(PROJ, "Model_v9", "room_photos")
+photos = [("room_01.jpg", "房间全景 · 红圈 = ESP32"),
+          ("room_04.jpg", "玩电脑座位 · 红圈 = ESP32"),
+          ("room_05.jpg", "路由器 · 绿圈"),
+          ("room_02.jpg", "门外相邻区域（门口场景）")]
+pw = 2.9
+x = M
+for name, lab in photos:
+    img_card(s, x, 2.0, pw, os.path.join(RP, name))
+    tb(s, x, 4.32, pw, 0.55, [[P(lab, 10.5, MUTED)]], align=PP_ALIGN.CENTER)
+    x += pw + 0.16
+rect(s, M, 5.15, W - 2 * M, 1.2, TINT, LINEC, 0.06)
+tb(s, M + 0.3, 5.42, W - 2 * M - 0.6, 0.4, [[P("一块小板子 + 一台路由器，就是全部硬件", 14, INK, True)]],
+   align=PP_ALIGN.CENTER)
+tb(s, M + 0.3, 5.88, W - 2 * M - 0.6, 0.4,
+   [[P("纪律：房间固定 6B514 · 摆位不变 · 换房间或摆位需重新评估", 11, MUTED)]], align=PP_ALIGN.CENTER)
+footer(s)
+
+# ════════════════════════════════════════════════════════
+# S7 信号长什么样
+# ════════════════════════════════════════════════════════
+s = new_slide()
+header(s, 7, "SIGNAL", "为什么能分类：动与静的差别肉眼可见",
        "15 段数据全量对比 —— 不是模型玄学，信号本身就在说话")
 img_card(s, M, 1.85, 7.55, os.path.join(FIGS, "fig1_motion.png"))
 tb(s, M, 5.85, 7.55, 0.3,
@@ -412,14 +437,14 @@ footer(s)
 # S7 二分类结果
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 7, "MODEL", "二分类：两个任务，两套指标",
+header(s, 8, "MODEL", "二分类：两个任务，两套指标",
        "按文件划分训练 / 测试 —— 同段数据不会同时出现在两边")
 # 左卡: 有人/无人
 rect(s, M, 1.9, 5.9, 3.75, TINT, LINEC, 0.05)
 rect(s, M, 1.9, 5.9, 0.07, BLUE, None, 0.0)
 chip(s, M + 0.25, 2.15, "Model_v2 · 有人 / 无人", BLUE, 10.5, w=2.55, fill=WHITE)
 tb(s, M + 0.25, 2.72, 2.6, 0.75, [[P("78%", 40, BLUE, True, MONO)]])
-tb(s, M + 0.25, 3.5, 5.4, 0.3, [[P("准确率 · 多数类基线 51% · 平衡准确率 77%", 11, MUTED)]])
+tb(s, M + 0.25, 3.5, 5.4, 0.3, [[P("准确率 · 盲猜只有 51% · 平衡准确率 77%", 11, MUTED)]])
 tb(s, M + 0.25, 4.0, 5.4, 0.4,
    [[P("漏检 ", 12.5, INK), P("1", 12.5, RED, True, MONO),
      P(" 例 · 误报 ", 12.5, INK), P("14", 12.5, GOLD, True, MONO),
@@ -458,11 +483,72 @@ tb(s, M + 0.3, 6.12, W - 2 * M - 0.6, 0.35,
 footer(s)
 
 # ════════════════════════════════════════════════════════
-# S8 演示视频
+# S8 动作分类 (已完成)
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 8, "DEMO", "现场演示（预录）",
-       "现场环境不可控：信道拥挤、AP 配置、网络权限都是变数 —— 改为播放真机实录")
+header(s, 9, "ACTION", "它还能看出你在做什么",
+       "鼓掌 / 挥手 目标手势检测 —— 打字与静止归「无目标手势」")
+# 级联流程
+flow = [("有人", BLUE, WHITE, 1.35), ("鼓掌", GREEN, INK, 2.28),
+        ("挥手", GREEN, INK, 2.28), ("无目标手势", GOLD, INK, 2.28),
+        ("动作未知", GRAY, MUTED, 2.28)]
+fx = M
+for i, (t, c, tc, fw) in enumerate(flow):
+    if i == 0:
+        rect(s, fx, 1.85, fw, 0.95, BLUE, None, 0.08)
+        tb(s, fx, 2.12, fw, 0.4, [[P(t, 14, tc, True)]], align=PP_ALIGN.CENTER)
+    else:
+        rect(s, fx, 1.85, fw, 0.95, WHITE, c, 0.08, lw=1.2)
+        tb(s, fx, 2.12, fw, 0.4, [[P(t, 13.5, tc, True)]], align=PP_ALIGN.CENTER)
+    fx += fw
+    if i < 4:
+        a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(fx + 0.04), Inches(2.17), Inches(0.2), Inches(0.3))
+        a.fill.solid(); a.fill.fore_color.rgb = C(GOLD); a.line.fill.background()
+        a.shadow.inherit = False
+        fx += 0.28
+tb(s, M, 3.02, W - 2 * M, 0.35,
+   [[P("级联结构：先判「有人」，再检目标手势 —— 未检出鼓掌/挥手即「无目标手势」，质量不足显示「动作未知」", 11, MUTED)]])
+# 左: 指标卡
+rect(s, M, 3.42, 5.9, 3.15, TINT, LINEC, 0.05)
+rect(s, M, 3.42, 5.9, 0.07, BLUE, None, 0.0)
+chip(s, M + 0.25, 3.66, "gesture_pair_v11 · 目标手势检测", BLUE, 10.5, w=3.5, fill=WHITE)
+tb(s, M + 0.25, 4.14, 2.8, 0.75, [[P("90.4%", 40, BLUE, True, MONO)]])
+tb(s, M + 0.25, 4.94, 5.4, 0.3, [[P("36 段按录制留出 · 397 / 439 窗", 11, MUTED)]])
+tb(s, M + 0.25, 5.34, 5.4, 0.3, [[P("鼓掌 92.0% · 挥手 88.5% · 无手势 90.8%", 11, INK, False, MONO)]])
+tb(s, M + 0.25, 5.72, 5.4, 0.3, [[P("2 秒窗 · 随机森林 + 节奏/子载波复核", 10.5, MUTED, False, MONO)]])
+tb(s, M + 0.25, 6.1, 5.4, 0.3, [[P("与实时看板同款 · 本机每窗一判", 10.5, MUTED)]])
+# 右: 混淆矩阵
+mx, my, cell, gap = 7.15, 3.6, 0.85, 0.12
+cm = [[("126", GREEN), ("2", GOLD), ("9", GOLD)],
+      [("8", GOLD), ("148", GREEN), ("7", GOLD)],
+      [("8", GOLD), ("8", GOLD), ("123", GREEN)]]
+for r, row in enumerate(cm):
+    for c_, (n, col) in enumerate(row):
+        rect(s, mx + c_ * (cell + gap), my + r * (cell + gap), cell, cell, WHITE, col, 0.1, lw=1.4)
+        tb(s, mx + c_ * (cell + gap), my + r * (cell + gap) + 0.14, cell, 0.42,
+           [[P(n, 17, col, True, MONO)]], align=PP_ALIGN.CENTER)
+tb(s, mx, my - 0.32, cell * 3 + gap * 2, 0.28,
+   [[P("列 = 预测（鼓掌 / 无手势 / 挥手）", 9.5, MUTED)]], align=PP_ALIGN.CENTER)
+tb(s, mx + cell * 3 + gap * 2 + 0.18, my + 0.05, 2.5, 1.4,
+   [[P("行 = 实际 · 各类准确率", 9.5, MUTED)],
+    [P("鼓掌 92.0%", 11, GREEN, False, MONO)],
+    [P("无手势 90.8%", 11, GREEN, False, MONO)],
+    [P("挥手 88.5%", 11, GOLD, False, MONO)]])
+# 底部口径注
+tb(s, M, 6.48, W - 2 * M, 0.3,
+   [[P("按录制分组留出 · 最严格 16 段整组确认集 80.9%（鼓掌 56.2% / 挥手 91.1%）", 10, MUTED)]],
+   align=PP_ALIGN.CENTER)
+tb(s, M, 6.8, W - 2 * M, 0.3,
+   [[P("打字对照 98.7% 判「无目标手势」· 12-02 预留 64 个手势窗端到端 52/64 · 手势模型单独跑空房误触发 78/196（级联先判有人拦截）", 10, MUTED)]],
+   align=PP_ALIGN.CENTER)
+footer(s)
+
+# ════════════════════════════════════════════════════════
+# S9 演示视频
+# ════════════════════════════════════════════════════════
+s = new_slide()
+header(s, 10, "DEMO", "眼见为实：一段真机实录",
+       "现场环境不可控：信道拥挤、AP 配置、网络权限都是变数 —— 改为播放预录的真机实录")
 vw, vh = 8.2, 4.2
 vx, vy = (W - vw) / 2, 1.9
 rect(s, vx, vy, vw, vh, TINT, BLUE, 0.03, lw=1.5)
@@ -481,7 +567,7 @@ tb(s, vx, vy + vh / 2 + 0.72, vw, 0.35,
 tb(s, vx, vy + vh / 2 + 1.12, vw, 0.3,
    [[P("视频完成后用 PowerPoint「插入 → 视频 → 此设备」替换本占位说明", 9.5, MUTED)]],
    align=PP_ALIGN.CENTER)
-watch = ["① 实时 CSI 波形随动作起伏", "② 有人/无人 + 鼓掌/挥手/打字 判定切换", "③ 全程 100 pps 真机数据"]
+watch = ["① 实时 CSI 波形随动作起伏", "② 有人/无人 + 鼓掌/挥手 判定切换", "③ 全程 100 pps 真机数据"]
 x = M
 for w_ in watch:
     tb(s, x, 6.42, 3.9, 0.35, [[P(w_, 11.5, BLUE)]], align=PP_ALIGN.CENTER)
@@ -490,10 +576,10 @@ for w_ in watch:
 footer(s)
 
 # ════════════════════════════════════════════════════════
-# S9 踩过的坑
+# S10 踩过的坑
 # ════════════════════════════════════════════════════════
 s = new_slide()
-header(s, 9, "ENGINEERING", "真机适配踩的 5 个坑",
+header(s, 11, "ENGINEERING", "真机适配踩的 5 个坑",
        "每一条都是被真实设备打回来的 —— 官方工具链并不开箱即用")
 rows = [
     ("403",  "固件 3.0.0 所有接口要求 Origin: https://espectre.dev，否则直接拒绝"),
@@ -518,87 +604,37 @@ tb(s, M, y + 0.2, W - 2 * M, 0.35,
 footer(s)
 
 # ════════════════════════════════════════════════════════
-# S10 动作分类 (已完成)
+# S12-S15 前景与展望：四个场景各一页（演示站实景截图）
 # ════════════════════════════════════════════════════════
-s = new_slide()
-header(s, 10, "ACTION", "最后一块拼图：有人之后，判断在做什么",
-       "三动作分类已完成 —— 鼓掌 / 挥手 / 打字，group-CV 92.4%（非独立盲测）")
-# 级联流程
-flow = [("有人", BLUE, WHITE, 1.35), ("鼓掌", GREEN, INK, 2.28),
-        ("挥手", GREEN, INK, 2.28), ("打字", GREEN, INK, 2.28),
-        ("动作未知", GRAY, MUTED, 2.28)]
-fx = M
-for i, (t, c, tc, fw) in enumerate(flow):
-    if i == 0:
-        rect(s, fx, 1.85, fw, 0.95, BLUE, None, 0.08)
-        tb(s, fx, 2.12, fw, 0.4, [[P(t, 14, tc, True)]], align=PP_ALIGN.CENTER)
-    else:
-        rect(s, fx, 1.85, fw, 0.95, WHITE, c, 0.08, lw=1.2)
-        tb(s, fx, 2.12, fw, 0.4, [[P(t, 13.5, tc, True)]], align=PP_ALIGN.CENTER)
-    fx += fw
-    if i < 4:
-        a = s.shapes.add_shape(MSO_SHAPE.RIGHT_ARROW, Inches(fx + 0.04), Inches(2.17), Inches(0.2), Inches(0.3))
-        a.fill.solid(); a.fill.fore_color.rgb = C(GOLD); a.line.fill.background()
-        a.shadow.inherit = False
-        fx += 0.28
-tb(s, M, 3.02, W - 2 * M, 0.35,
-   [[P("级联结构：先判「有人」，再分动作 —— 低置信度窗口显示「动作未知」，不伪造第四类", 11, MUTED)]])
-# 左: 指标卡
-rect(s, M, 3.42, 5.9, 3.15, TINT, LINEC, 0.05)
-rect(s, M, 3.42, 5.9, 0.07, BLUE, None, 0.0)
-chip(s, M + 0.25, 3.66, "csi-action-rf-v1 · 三动作分类", BLUE, 10.5, w=2.9, fill=WHITE)
-tb(s, M + 0.25, 4.14, 2.8, 0.75, [[P("92.4%", 40, BLUE, True, MONO)]])
-tb(s, M + 0.25, 4.94, 5.4, 0.3, [[P("group-CV 分组交叉验证（非独立盲测）", 11, MUTED)]])
-tb(s, M + 0.25, 5.34, 5.4, 0.3, [[P("29 段录制：鼓掌 10 / 挥手 10 / 打字 9", 11, INK, False, MONO)]])
-tb(s, M + 0.25, 5.72, 5.4, 0.3, [[P("343 窗口 · 256 维特征 · 300 棵树 · 2 s 窗", 10.5, MUTED, False, MONO)]])
-tb(s, M + 0.25, 6.1, 5.4, 0.3, [[P("随机森林 · 浏览器内推理（与 v10 实验台同款）", 10.5, MUTED)]])
-# 右: 混淆矩阵
-mx, my, cell, gap = 7.15, 3.6, 0.85, 0.12
-cm = [[("111", GREEN), ("6", GOLD), ("2", GOLD)],
-      [("3", GOLD), ("99", GREEN), ("10", GOLD)],
-      [("3", GOLD), ("2", GOLD), ("107", GREEN)]]
-for r, row in enumerate(cm):
-    for c_, (n, col) in enumerate(row):
-        rect(s, mx + c_ * (cell + gap), my + r * (cell + gap), cell, cell, WHITE, col, 0.1, lw=1.4)
-        tb(s, mx + c_ * (cell + gap), my + r * (cell + gap) + 0.14, cell, 0.42,
-           [[P(n, 17, col, True, MONO)]], align=PP_ALIGN.CENTER)
-tb(s, mx, my - 0.32, cell * 3 + gap * 2, 0.28,
-   [[P("列 = 预测（鼓掌 / 挥手 / 打字）", 9.5, MUTED)]], align=PP_ALIGN.CENTER)
-tb(s, mx + cell * 3 + gap * 2 + 0.18, my + 0.05, 2.5, 1.4,
-   [[P("行 = 实际 · 各类准确率", 9.5, MUTED)],
-    [P("鼓掌 93.3%", 11, GREEN, False, MONO)],
-    [P("挥手 88.4%", 11, GOLD, False, MONO)],
-    [P("打字 95.5%", 11, GREEN, False, MONO)]])
-# 底部如实口径
-rect(s, M, 6.62, W - 2 * M, 0.42, GOLD_T, GOLD, 0.08, lw=1.0)
-tb(s, M, 6.7, W - 2 * M, 0.3,
-   [[P("如实口径：92.4% 为 group-CV，非独立盲测 —— 12-02 已补采四类 29 段（含空屋基线）作盲测数据", 10.5, "7A5B00")]],
-   align=PP_ALIGN.CENTER)
-footer(s)
-
-# ════════════════════════════════════════════════════════
-# S11 前景与展望 (最后)
-# ════════════════════════════════════════════════════════
-s = new_slide()
-header(s, 11, "OUTLOOK", "做完以后，它可以变成什么",
-       "同一个技术内核，换一个安装场景就是另一个产品")
-apps = [
-    ("独居老人监护", "长时间无活动或异常跌倒时报警", "不拍画面，老人不抵触安装"),
-    ("无摄像头安防", "夜间异常移动检测", "适合卧室、更衣区等摄像头禁区"),
-    ("智能家居存在感应", "人来开灯、人走关空调", "覆盖范围比红外大，不挑光线"),
-    ("教室 / 自习室占用", "空座检测、会议室释放提醒", "一套 AP 覆盖整层楼"),
+outlook = [
+    ("独居老人监护", "无活动 / 跌倒异常自动报警，不拍画面，老人不抵触", "scene_elder.png"),
+    ("教室 / 自习室占用", "空座检测、占座释放，一套 AP 覆盖整层楼", "scene_classroom.png"),
+    ("智能家居存在感应", "人来开灯、人走关空调，覆盖比红外大，不挑光线", "scene_energy.png"),
+    ("无摄像头安防", "夜间异常移动检测，摄像头禁区的补位方案", "scene_security.png"),
 ]
-for i, (t, d1, d2) in enumerate(apps):
-    cx, cy = M + (i % 2) * 6.24, 1.9 + (i // 2) * 1.85
-    rect(s, cx, cy, 5.9, 1.62, WHITE, LINEC, 0.06)
-    num_circle(s, cx + 0.22, cy + 0.2, 0.5, i + 1, size=15)
-    tb(s, cx + 0.95, cy + 0.22, 4.8, 0.4, [[P(t, 15.5, BLUE, True)]])
-    tb(s, cx + 0.95, cy + 0.66, 4.8, 0.4, [[P(d1, 11.5, INK)]])
-    tb(s, cx + 0.95, cy + 1.06, 4.8, 0.35, [[P(d2, 10, MUTED)]])
-tb(s, M, 6.1, W - 2 * M, 0.35,
-   [[P("repo: https://github.com/shiyudev/wifi-csi-presence-detection", 11, GRAY, False, MONO)]], align=PP_ALIGN.CENTER)
-tb(s, M, 6.45, W - 2 * M, 0.35, [[P("谢谢 · 欢迎提问", 12, MUTED)]], align=PP_ALIGN.CENTER)
-footer(s)
+for n, (t, d, png) in enumerate(outlook, 1):
+    s = new_slide()
+    header(s, 11 + n, f"OUTLOOK · {n}/4", "做完以后，它可以变成什么",
+           f"场景 {n}/4 · {t}：{d}（演示站「WiFi 之眼」实景截图）")
+    p = os.path.join(TMP, "screens", png)
+    with Image.open(p) as im:
+        iw, ih = im.size
+    bh = 4.4
+    bw = bh * iw / ih
+    px, py = (W - bw) / 2, 1.58
+    rect(s, px - 0.05, py - 0.05, bw + 0.1, bh + 0.1, WHITE, LINEC, 0.0, lw=1.0)
+    s.shapes.add_picture(p, Inches(px), Inches(py), Inches(bw), Inches(bh))
+    if n < 4:
+        footer_note(s, "* 截图自配套演示站「WiFi 之眼」：判定数字 = v9 模型对 6B514 真实录制回放，动画与联动为演示效果",
+                    y=6.15)
+        tb(s, M, 6.5, W - 2 * M, 0.3, [[P("下一页 →", 10.5, MUTED)]], align=PP_ALIGN.CENTER)
+    else:
+        footer_note(s, "* 截图自配套演示站「WiFi 之眼」：判定数字 = v9 模型对 6B514 真实录制回放，动画与联动为演示效果",
+                    y=6.15)
+        tb(s, M, 6.48, W - 2 * M, 0.3,
+           [[P("repo: https://github.com/shiyudev/wifi-csi-presence-detection", 10.5, GRAY, False, MONO)]], align=PP_ALIGN.CENTER)
+        tb(s, M, 6.76, W - 2 * M, 0.28, [[P("谢谢 · 欢迎提问", 12, MUTED)]], align=PP_ALIGN.CENTER)
+    footer(s)
 
 import sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "CSI项目演示_天大版.pptx")
