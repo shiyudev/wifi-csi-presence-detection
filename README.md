@@ -12,8 +12,8 @@
 
 | 成员 | GitHub | 主要分工 |
 |---|---|---|
-| 倪世豫 | [@shiyudev](https://github.com/shiyudev) | 工具链开发（espectre_csi/ 核心库、scripts/ 命令行工具、模拟器与端到端测试）<br>Web 控制台（webapp.py + dashboard.html，与何储安、刘羽萱共同开发）<br>真机链路打通与检测试运行、工具链真机适配 5 处修复（Origin 头 / 断流自动重连 / wait_ready 兼容 / 特征除零保护 / 检测线程生命周期）<br>协议资料整理（与何储安、刘羽萱共同）、PRD 与项目提案（与颜子程合写）、正式实验计划设计、首次周会工作分解<br>实验场地记录（Room_6B514/）、三类动作 / 四类采集（11-17 / 11-30 / 12-02，与颜子程）、GitHub 仓库建立与文档维护 |
-| 颜子程 | [@elmetaph](https://github.com/elmetaph) | 全部模型训练：Model_v2、detector_v1、V8/V9 训练管线（数据防泄漏划分、画线标注与逐窗核对流程）、官方录制工具训练适配（load_for_training.py）<br>三类动作 / 四类采集（11-17 / 11-30 / 12-02，与倪世豫）<br>PRD 与项目提案（与倪世豫合写） |
+| 倪世豫 | [@shiyudev](https://github.com/shiyudev) | 工具链开发（espectre_csi/ 核心库、scripts/ 命令行工具、模拟器与端到端测试）<br>Web 控制台（webapp.py + dashboard.html，与何储安、刘羽萱共同开发）<br>真机链路打通与检测试运行、工具链真机适配 5 处修复（Origin 头 / 断流自动重连 / wait_ready 兼容 / 特征除零保护 / 检测线程生命周期）<br>协议资料整理（与何储安、刘羽萱共同）、PRD 与项目提案（与颜子程合写）、正式实验计划设计、首次周会工作分解<br>实验场地记录（Room_6B514/）、应用演示站（[应用演示/](应用演示/)）、三类动作 / 四类采集（11-17 / 11-30 / 12-02，与颜子程）、GitHub 仓库建立与文档维护 |
+| 颜子程 | [@elmetaph](https://github.com/elmetaph) | 全部模型训练：Model_v2、detector_v1、V8/V9 训练管线（数据防泄漏划分、画线标注与逐窗核对流程）、官方录制工具（[CSI_Official_Recorder/](CSI_Official_Recorder/)）整理与训练适配（load_for_training.py）<br>三类动作 / 四类采集（11-17 / 11-30 / 12-02，与倪世豫）<br>PRD 与项目提案（与倪世豫合写） |
 | 王悦为 | [@wil749](https://github.com/wil749) | 浏览器端实验台 UI：二分类实验台（[csi-occupancy-ui/](csi-occupancy-ui/)）与 v10 实验台（[csi-occupancy-dashboard/](csi-occupancy-dashboard/)，动作分类 / 在场计时 / 历史记录） |
 | 何储安 | [@Serena-Hca](https://github.com/Serena-Hca) | 数据分析报告（[CSI数据采集分析报告.pptx](CSI数据采集分析报告.pptx)）与项目成果展示（[CSI室内占据检测成果展示.pptx](CSI室内占据检测成果展示.pptx)），均与刘羽萱共同制作<br>Web 控制台开发（参与）、协议资料整理（参与）、数据采集（全组协作） |
 | 刘羽萱 | [@Emily-liu00](https://github.com/Emily-liu00) | 数据分析报告与项目成果展示 pptx，均与何储安共同制作<br>Web 控制台开发（参与）、协议资料整理（参与）、数据采集（全组协作） |
