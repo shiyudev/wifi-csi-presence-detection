@@ -77,7 +77,7 @@
         <span><i class="occ"></i>有人</span>
         <span><i class="clap"></i>鼓掌</span>
         <span><i class="wave"></i>挥手</span>
-        <span><i class="type"></i>打字</span>
+        <span><i class="no_gesture"></i>无目标手势</span>
         <span><i class="other"></i>其他</span>
         <span class="sc-axis">-60s → 现在</span>
       </div>
@@ -215,7 +215,6 @@
         <button class="scene" data-scene="door"><span class="dot"></span>门口经过</button>
         <button class="scene" data-scene="clap"><span class="dot"></span>有人 · 鼓掌</button>
         <button class="scene" data-scene="wave"><span class="dot"></span>有人 · 挥手</button>
-        <button class="scene" data-scene="type"><span class="dot"></span>有人 · 打字</button>
         <button class="scene" data-scene="other"><span class="dot"></span>有人 · 其他</button>
       </div>
       <label class="switch">
@@ -319,7 +318,7 @@
               <span><i class="occ"></i>有人</span>
               <span><i class="clap"></i>鼓掌</span>
               <span><i class="wave"></i>挥手</span>
-              <span><i class="type"></i>打字</span>
+              <span><i class="no_gesture"></i>无目标手势</span>
               <span><i class="other"></i>其他</span>
             </div>
           </div>
@@ -534,7 +533,7 @@
         <article class="panel">
           <div class="panel-head"><div><b>标签口径</b><span>为什么门口经过算“无人”</span></div></div>
           <ul class="fact-list">
-            <li><b>1 · 有人</b><span>有效检测区域内存在任何在场人员，包括鼓掌、打字、挥手及其他在场动作。</span></li>
+            <li><b>1 · 有人</b><span>只要有效检测区域内有人，即使没有做出目标手势，也标为有人。</span></li>
             <li><b>0 · 无人</b><span>区域内无人；空场噪声、以及门外走廊经过都不计入占据。</span></li>
             <li><b>排除</b><span>进门/出门前后 2 秒属于状态切换，没有稳态真值，不参与训练与评估；走动3 另有 1 个窗口因序列缺口被丢弃。</span></li>
           </ul>

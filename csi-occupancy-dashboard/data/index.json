@@ -78,10 +78,10 @@
   {
    "file": "打字9.jsonl.gz",
    "source": "打字9.jsonl",
-   "short": "打字",
+   "short": "无目标手势对照",
    "label": 1,
-   "action": "type",
-   "note": "区域内有人员打字（动作演示样本）",
+   "action": "no_gesture",
+   "note": "区域内有人，未做目标手势（对照录制）",
    "frames": 2815,
    "durationSec": 28.2,
    "rawBytes": 8605264,

@@ -325,7 +325,7 @@ body[data-mode="simple"] .mode-simple.is-waiting{
 .simple-timeline i.vac{background:rgba(120,205,232,.42)}
 .simple-timeline i.clap{background:#ff5d6c; box-shadow:0 0 12px -4px #ff5d6c}
 .simple-timeline i.wave{background:#4ec9e8; box-shadow:0 0 12px -4px #4ec9e8}
-.simple-timeline i.type{background:#ff9f43; box-shadow:0 0 12px -4px #ff8a2e}
+.simple-timeline i.type,.simple-timeline i.no_gesture{background:#ff9f43; box-shadow:0 0 12px -4px #ff8a2e}
 .simple-timeline i.other{background:#b9a7ff; box-shadow:0 0 12px -4px #b9a7ff}
 .simple-timeline i.unknown{background:rgba(185,167,255,.45)}
 .simple-timeline i.start::after{content:""; position:absolute; left:1px; top:2px; bottom:2px; width:2px; border-radius:2px; background:rgba(255,255,255,.9)}
@@ -337,7 +337,7 @@ body[data-mode="simple"] .mode-simple.is-waiting{
 .sc-legend i.vac{background:rgba(120,205,232,.42)}
 .sc-legend i.clap{background:#ff5d6c}
 .sc-legend i.wave{background:#4ec9e8}
-.sc-legend i.type{background:#ff9f43}
+.sc-legend i.type,.sc-legend i.no_gesture{background:#ff9f43}
 .sc-legend i.other{background:#b9a7ff}
 .sc-axis{margin-left:auto; font-family:var(--mono); font-size:10px}
 

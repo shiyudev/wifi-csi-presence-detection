@@ -357,7 +357,7 @@ select:focus{outline:none; border-color:var(--state-line)}
 .timeline i.vac{background:rgba(120,205,232,.42)}
 .timeline i.clap{background:#ff5d6c; box-shadow:0 0 12px -4px #ff5d6c}
 .timeline i.wave{background:#4ec9e8; box-shadow:0 0 12px -4px #4ec9e8}
-.timeline i.type{background:#ff9f43; box-shadow:0 0 12px -4px #ff8a2e}
+.timeline i.type,.timeline i.no_gesture{background:#ff9f43; box-shadow:0 0 12px -4px #ff8a2e}
 .timeline i.other{background:#b9a7ff; box-shadow:0 0 12px -4px #b9a7ff}
 .timeline i.unknown{background:rgba(185,167,255,.45)}
 .timeline-axis{display:flex; justify-content:space-between; font-family:var(--mono); font-size:12px; color:var(--muted-2); margin-top:7px}
@@ -368,7 +368,7 @@ select:focus{outline:none; border-color:var(--state-line)}
 .tl-legend i.vac{background:rgba(120,205,232,.42)}
 .tl-legend i.clap{background:#ff5d6c}
 .tl-legend i.wave{background:#4ec9e8}
-.tl-legend i.type{background:#ff9f43}
+.tl-legend i.type,.tl-legend i.no_gesture{background:#ff9f43}
 .tl-legend i.other{background:#b9a7ff}
 
 /* 事件 */
@@ -382,7 +382,7 @@ select:focus{outline:none; border-color:var(--state-line)}
 .event-list .bullet.occ{background:var(--occ); box-shadow:0 0 8px -1px var(--occ)}
 .event-list .bullet.clap{background:#ff5d6c; box-shadow:0 0 8px -1px #ff5d6c}
 .event-list .bullet.wave{background:#4ec9e8; box-shadow:0 0 8px -1px #4ec9e8}
-.event-list .bullet.type{background:#ff9f43; box-shadow:0 0 8px -1px #ff9f43}
+.event-list .bullet.type,.event-list .bullet.no_gesture{background:#ff9f43; box-shadow:0 0 8px -1px #ff9f43}
 .event-list .bullet.other{background:#b9a7ff; box-shadow:0 0 8px -1px #b9a7ff}
 .event-list .bullet.warn{background:var(--warn)}
 .event-list .bullet.bad{background:var(--bad)}
@@ -400,7 +400,7 @@ select:focus{outline:none; border-color:var(--state-line)}
 .action-probs .prob-row{grid-template-columns:86px 1fr 42px}
 .prob-track i.clap{background:#ff5d6c}
 .prob-track i.wave{background:#4ec9e8}
-.prob-track i.type{background:#ff9f43}
+.prob-track i.type,.prob-track i.no_gesture{background:#ff9f43}
 .prob-track i.other{background:#b9a7ff}
 
 .presence-tools{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end}
@@ -421,7 +421,7 @@ select:focus{outline:none; border-color:var(--state-line)}
 }
 .presence-chip.clap{color:#ff9aa2; border-color:rgba(255,93,108,.24)}
 .presence-chip.wave{color:#9fe7f5; border-color:rgba(78,201,232,.24)}
-.presence-chip.type{color:#ffc49a; border-color:rgba(255,159,67,.24)}
+.presence-chip.type,.presence-chip.no_gesture{color:#ffc49a; border-color:rgba(255,159,67,.24)}
 .presence-chip.other{color:#d3c8ff; border-color:rgba(185,167,255,.24)}
 .presence-list{list-style:none; margin:4px 0 0; padding:0; max-height:148px; overflow-y:auto}
 .presence-list li{

@@ -26,11 +26,11 @@
   const pad2 = (n) => String(n).padStart(2, '0');
 
   // v10：门控通过后细分动作；没有动作模型时保持 null，绝不伪造分类结果
-  const ACTION_IDS = ['clap', 'wave', 'type', 'other'];
+  const ACTION_IDS = ['clap', 'wave', 'no_gesture', 'other'];
   const ACTION_META = {
     clap: { cn: '鼓掌', en: 'CLAPPING' },
     wave: { cn: '挥手', en: 'WAVING' },
-    type: { cn: '打字', en: 'TYPING' },
+    no_gesture: { cn: '无目标手势', en: 'NO GESTURE' },
     other: { cn: '其他', en: 'OTHER' },
     unknown: { cn: '动作未知', en: 'UNKNOWN' },
     unavailable: { cn: '动作未接入', en: 'N/A' }
@@ -177,7 +177,6 @@
     door: { cn: '门口经过', truth: 0, noise: 0.16, lowHz: 0.55, lowAmp: 0.7, hiHz: 0.0, hiAmp: 0.0, spike: 0, base: 0.33, jitter: 0.09 },
     clap: { cn: '有人 · 鼓掌', truth: 1, noise: 0.17, lowHz: 0.0, lowAmp: 0.0, hiHz: 0.0, hiAmp: 0.0, spike: 1, base: 0.86, jitter: 0.06 },
     wave: { cn: '有人 · 挥手', truth: 1, noise: 0.18, lowHz: 0.22, lowAmp: 0.38, hiHz: 0.0, hiAmp: 0.0, spike: 1, base: 0.83, jitter: 0.07 },
-    type: { cn: '有人 · 打字', truth: 1, noise: 0.16, lowHz: 0.33, lowAmp: 0.26, hiHz: 1.4, hiAmp: 0.04, spike: 0, base: 0.64, jitter: 0.045 },
     other: { cn: '有人 · 其他', truth: 1, noise: 0.18, lowHz: 0.47, lowAmp: 1.22, hiHz: 0.0, hiAmp: 0.0, spike: 0, base: 0.87, jitter: 0.04 }
   };
 
@@ -562,7 +561,7 @@
      六、实时主循环
      ========================================================= */
   let autoTimer = 0;
-  const AUTO_SEQ = ['vacant', 'clap', 'wave', 'type', 'other', 'door'];
+  const AUTO_SEQ = ['vacant', 'clap', 'wave', 'other', 'door'];
   let autoIdx = 0;
 
   function setScene(key, opt) {
@@ -641,7 +640,8 @@ if (hint) hint.textContent = next? '有效区域内检测到人员' : '有效区
   }
 
   function actionLabel(id) {
-    return (ACTION_META[id] && ACTION_META[id].cn) || '未细分';
+    const key = normalizeAction(id) || id;
+    return (ACTION_META[key] && ACTION_META[key].cn) || '未细分';
   }
 
   // 有人时的具体动作（仅 clap/wave/type/other），无人/未知/未接入返回 null
@@ -679,7 +679,7 @@ function renderHeadlines() {
     const alias = {
       clap: 'clap', clapping: 'clap',
       wave: 'wave', waving: 'wave',
-      type: 'type', typing: 'type', keyboard: 'type',
+      no_gesture: 'no_gesture', type: 'no_gesture', typing: 'no_gesture', keyboard: 'no_gesture',
       other: 'other', walking: 'other', standing: 'other', sitting: 'other',
       unknown: 'unknown'
     };
@@ -689,9 +689,15 @@ function renderHeadlines() {
   function normalizeProbs(raw) {
     if (!raw) return null;
     const arr = Array.isArray(raw);
+    // 兼容旧的三分类概率顺序（clap / wave / type），type 并入 no_gesture
+    const values = arr
+      ? { clap: raw[0], wave: raw[1], type: raw[2], other: raw[3], no_gesture: raw[4] }
+      : raw;
     const out = {};
-    ACTION_IDS.forEach((id, i) => {
-      const v = arr ? raw[i] : raw[id];
+    ACTION_IDS.forEach(id => {
+      const v = id === 'no_gesture'
+        ? Math.max(Number(values.no_gesture) || 0, Number(values.type) || 0)
+        : values[id];
       out[id] = clamp(Number(v) || 0, 0, 1);
     });
     const max = Math.max.apply(null, ACTION_IDS.map(id => out[id]));
@@ -1072,7 +1078,7 @@ return '<li><time>' + fmtClock(one.startAt) + ' → ' + fmtClock(one.endAt) + '<
   function demoActionForScene(scene) {
     if (scene === 'clap') return 'clap';
     if (scene === 'wave') return 'wave';
-    if (scene === 'type') return 'type';
+    if (scene === 'type') return 'no_gesture';
     if (scene === 'other') return 'other';
     return null;
   }
@@ -1628,7 +1634,7 @@ return '<li><time>' + fmtClock(one.startAt) + ' → ' + fmtClock(one.endAt) + '<
       ['门口', '门外经过 · 应判无人'],
       ['走动', '区域内有人员走动'],
       ['挥手', '区域内有人挥手'],
-      ['玩电脑', '区域内有人打字'],
+      ['玩电脑', '区域内有人使用电脑'],
       ['起身', '跨越状态 · 不参与训练']
     ];
     const pick = (name) => {
